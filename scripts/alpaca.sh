@@ -60,8 +60,15 @@ case "$cmd" in
     curl -fsS -H "$H_KEY" -H "$H_SEC" -X DELETE "$API/positions/$sym" ;;
   close-all)
     curl -fsS -H "$H_KEY" -H "$H_SEC" -X DELETE "$API/positions" ;;
+  bars)
+    sym="${1:?usage: bars SYM START END [timeframe]}"
+    start="${2:?usage: bars SYM START END [timeframe]}"
+    end="${3:?usage: bars SYM START END [timeframe]}"
+    tf="${4:-1Day}"
+    curl -fsS -H "$H_KEY" -H "$H_SEC" \
+      "$DATA/stocks/$sym/bars?timeframe=$tf&start=$start&end=$end&limit=1000&sort=asc" ;;
   *)
-    echo "Usage: bash scripts/alpaca.sh <account|positions|position|quote|trade|snapshot|orders|order|cancel|cancel-all|close|close-all> [args]" >&2
+    echo "Usage: bash scripts/alpaca.sh <account|positions|position|quote|trade|snapshot|bars|orders|order|cancel|cancel-all|close|close-all> [args]" >&2
     exit 1 ;;
 esac
 echo
